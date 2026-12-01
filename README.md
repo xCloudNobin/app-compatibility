@@ -91,6 +91,14 @@ Public third-party repositories used as-is at a pinned commit to qualify deploy 
 
 Duplicate Express/Astro/Next/Go QA repos are historical sources, not extra canonical apps. PostgreSQL and Supabase connectivity-only fixtures may inform integration tests but are not meaningful standalone app coverage. Evidence archives and shell-only hello-world repos are excluded. Do not delete or archive historical repositories as part of implementation.
 
+### Candidate targets (no xCloud deployment path yet)
+
+Apps xCloud cannot deploy through a first-party flow today. Each records what was tried on the lab and what support needs.
+
+| Target | Current repository | Status | Brief |
+|---|---|---|---|
+| Laravel for Rust (Axum/Tokio binary + Inertia/React/Vite) | `xCloudNobin/deploy-test-laravel-rust` (not yet published) | Lab-verified via Node-site workaround 2026-12-01; Git detection misreads it as static Vite | [Brief](apps/laravel-rust.md) |
+
 ## Evidence and security
 
 Record tested commit, runtime versions, commands, outcomes, and limitations. Separate local build/test success from live platform qualification. Never publish tokens, private keys, customer information, internal endpoints, raw private QA logs, or private deployment configuration. Public examples must be safe and use placeholders. Demo apps are not production security templates; publicly writable demos need bounded data/reset behavior and must never hold sensitive data.
