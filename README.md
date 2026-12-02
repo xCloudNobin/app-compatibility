@@ -23,6 +23,7 @@ This is the **parent documentation and coordination repository**, not a monorepo
 4. [Agent instructions](AGENTS.md) and [copyable task prompt](AGENT-TASK.md).
 5. [Migration and publication checklist](MIGRATION.md).
 6. [Separate GitHub authentication tests](AUTH-TESTS.md).
+7. [Test repository registry](FIXTURES.md): every test repo under any owner, checked by `scripts/check-fixtures.sh`.
 
 ## Inventory
 
@@ -80,7 +81,25 @@ Companion fixtures for a database option of an existing target. They don't count
 | Express + PostgreSQL (Node site, PostgreSQL option) | [neobuilds/deploy-test-express-postgres](https://github.com/neobuilds/deploy-test-express-postgres) | Published; live qualification pending | [Brief](apps/express-postgres.md) |
 | Prisma + PostgreSQL (Node site, PostgreSQL option, ORM migrations) | `xCloudNobin/deploy-test-prisma-postgres` (not yet published) | Local-verified; live qualification pending | [Brief](apps/prisma-postgres.md) |
 
+### Detection fixtures (third-party, pinned)
+
+Public third-party repositories used as-is at a pinned commit to qualify deploy detection. They don't count toward the 24 canonical apps.
+
+| Target | Repository @ pinned commit | Status | Brief |
+|---|---|---|---|
+| Bun with its own Dockerfile (container flow keeps the repo Dockerfile) | [render-examples/bun-docker](https://github.com/render-examples/bun-docker) @ `aa1de85f6c` | Registered; live qualification pending | [Brief](apps/bun-docker.md) |
+| Laravel 13 + bun.lock frontend + Dockerfile (stays native Laravel) | [victor-falcon/plain-week](https://github.com/victor-falcon/plain-week) @ `8fcc287d14` | Registered; live qualification pending | [Brief](apps/laravel-bun-frontend.md) |
+| Plain PHP, root `php ~8.2.0 \|\| ^8.4` excludes the lock's 8.3 minimum (expected pick 8.4); branch fixture | [xCloudNobin/app-compatibility @ fixture/php-lock-root-gap](https://github.com/xCloudNobin/app-compatibility/tree/fixture/php-lock-root-gap) @ `38e8026e6c` | Registered; live qualification pending | [Brief](apps/php-lock-root-gap.md) |
+
 Duplicate Express/Astro/Next/Go QA repos are historical sources, not extra canonical apps. PostgreSQL and Supabase connectivity-only fixtures may inform integration tests but are not meaningful standalone app coverage. Evidence archives and shell-only hello-world repos are excluded. Do not delete or archive historical repositories as part of implementation.
+
+### Candidate targets (no xCloud deployment path yet)
+
+Apps xCloud cannot deploy through a first-party flow today. Each records what was tried on the lab and what support needs.
+
+| Target | Current repository | Status | Brief |
+|---|---|---|---|
+| Laravel for Rust (Axum/Tokio binary + Inertia/React/Vite) | [`xCloudNobin/deploy-test-laravel-rust`](https://github.com/xCloudNobin/deploy-test-laravel-rust) | Lab-verified via Node-site workaround 2026-12-01; Git detection misreads it as static Vite | [Brief](apps/laravel-rust.md) |
 
 ## Evidence and security
 
