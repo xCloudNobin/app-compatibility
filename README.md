@@ -23,6 +23,7 @@ This is the **parent documentation and coordination repository**, not a monorepo
 4. [Agent instructions](AGENTS.md) and [copyable task prompt](AGENT-TASK.md).
 5. [Migration and publication checklist](MIGRATION.md).
 6. [Separate GitHub authentication tests](AUTH-TESTS.md).
+7. [Test repository registry](FIXTURES.md): every test repo under any owner, checked by `scripts/check-fixtures.sh`.
 
 ## Inventory
 
@@ -91,6 +92,14 @@ Public third-party repositories used as-is at a pinned commit to qualify deploy 
 | Plain PHP, root `php ~8.2.0 \|\| ^8.4` excludes the lock's 8.3 minimum (expected pick 8.4); branch fixture | [xCloudNobin/app-compatibility @ fixture/php-lock-root-gap](https://github.com/xCloudNobin/app-compatibility/tree/fixture/php-lock-root-gap) @ `38e8026e6c` | Registered; live qualification pending | [Brief](apps/php-lock-root-gap.md) |
 
 Duplicate Express/Astro/Next/Go QA repos are historical sources, not extra canonical apps. PostgreSQL and Supabase connectivity-only fixtures may inform integration tests but are not meaningful standalone app coverage. Evidence archives and shell-only hello-world repos are excluded. Do not delete or archive historical repositories as part of implementation.
+
+### Candidate targets (no xCloud deployment path yet)
+
+Apps xCloud cannot deploy through a first-party flow today. Each records what was tried on the lab and what support needs.
+
+| Target | Current repository | Status | Brief |
+|---|---|---|---|
+| Laravel for Rust (Axum/Tokio binary + Inertia/React/Vite) | `xCloudNobin/deploy-test-laravel-rust` (not yet published) | Lab-verified via Node-site workaround 2026-12-01; Git detection misreads it as static Vite | [Brief](apps/laravel-rust.md) |
 
 ## Evidence and security
 
