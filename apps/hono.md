@@ -6,6 +6,31 @@
 - Current source visibility: Not created; intended public
 - Status: **implementation merged; local verification recorded; live xCloud not verified**
 
+## Live xCloud qualification from the repository URL (2026-11-27)
+
+Fixture commit `84e105b85bdd6d9b52ea40ef5047be990aaa2bf3` on `main`. xCloud `dev` at `837d4392db27e3982d1e7609a2dd81e67236387e`.
+
+Sent `POST /api/v1/servers/{server}/sites/git/auto` with a public DNS record already pointing to the lab server. The deployment used native Node.js SSR with Node.js v24.22.3. The request used this JSON payload.
+
+```json
+{
+  "repository": {
+    "url": "https://github.com/xCloudNobin/deploy-test-hono",
+    "branch": "main"
+  },
+  "domain": {
+    "mode": "live",
+    "name": "qurlu1-hono.tmp1.dev",
+    "ssl_provider": "xcloud"
+  }
+}
+```
+
+- **Time to live** · 68 seconds from the create request to the first matching readiness response over strict HTTPS. xCloud issued the Let's Encrypt certificate.
+- **Redeploy** · 18 seconds from the redeploy request to completion. `/api/health/ready` returned HTTP 200 with SQLite ready. The project created over HTTPS survived the redeploy.
+
+[Redacted lab evidence](https://xclab-evidence.tmp1.dev/lab-xl-factory/q-urlonly-u1-1127/20261127/f9af038de91e4e6c199c51b5aa6bbd72/hono-url-only-1127.png)
+
 ## Implementation brief
 
 Use the Node adapter as the initial deployment contract; document runtime explicitly.
@@ -31,3 +56,22 @@ Current source: https://github.com/xCloudNobin/deploy-test-hono
 Merged PR: https://github.com/xCloudNobin/deploy-test-hono/pull/1
 
 See [completion ledger](../COMPLETION.md) for outstanding qualification and ownership details.
+
+## Live xCloud qualification (2026-11-20)
+
+- Candidate commit: `84e105b85bdd6d9b52ea40ef5047be990aaa2bf3` (`main`).
+- Category: **Deploy via Git > Node.js (SSR, PM2)**. xCloud `dev` at `324be14f2ebeaf4fe64ba3f2e1c14368feb9db3c` on the xcdev lab (Incus control plane).
+- Server: lab VM, xCloud Nginx stack, Ubuntu 24.04, MySQL 8 (unused by this app).
+- Created over the Public API with a personal access token, every field explicit (no repository detection): `POST /api/v1/servers/{server}/sites/git/auto` with `site_type: nodejs`, `deploy_mode: native`, `serving_mode: ssr`, `package_manager: npm`, `build_command: `npm run build``, `start_command: `npm start``, `port`, `web_root: public` and a one-line deploy script. No environment variables.
+- Go-live the way a customer adds a domain: deploy on the staging name, point the domain's A record at the server, then `PUT /api/v1/sites/{site}/domain {ssl_provider: xcloud}`.
+
+| Check | Result |
+|---|---|
+| Create over the Public API | 202; first deploy live on the staging name in 30 s |
+| HTTPS on its own domain | Let's Encrypt certificate (SAN = the site's domain) 208 s after the create call, including the domain change; strict `curl` 200; HTTP redirects to HTTPS |
+| Page | "Hono Taskboard" with projects and tasks; `/api/health/ready` 200 `{"status":"ready","db":"sqlite"}` |
+| Redeploy (`POST /sites/{site}/git/deploy`), twice | Done in 21 s and 17 s; a record created before the redeploy was still there after it; page and readiness still 200 over HTTPS |
+
+Evidence (redacted screenshot):
+
+- [Live page over HTTPS](https://xclab-evidence.tmp1.dev/lab-xl-factory/q-cat-e2-1120/20261120/0ee5cc51b2dcce2aee30fd7b71c5da77/hono-live.png)
