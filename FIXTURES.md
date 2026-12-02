@@ -31,7 +31,7 @@ Columns: **Status** is `canonical` (one of the 24 suite apps), `option` (databas
 | `xCloudNobin/deploy-test-rails` | public | Rails | canonical |
 | `xCloudNobin/deploy-test-python-wsgi` | public | Python WSGI (also #9209 Python recipes) | canonical |
 | `xCloudNobin/deploy-test-astro` | public | Astro | canonical |
-| `neobuilds/mcpqa-react-vite` | public | React + Vite (transfer to `xCloudNobin/react-taskboard` pending) | canonical |
+| `neobuilds/mcpqa-react-vite` | public | React + Vite (transfer to `xCloudNobin/react-taskboard` pending); branch `fixture/invalid-package-json` (0e3aaeff04, one extra comma in package.json) for xCloud deploy-failure QA on a Dockerfile site (#10765) | canonical |
 | `xCloudNobin/supabase-guestbook` | public | Next.js | canonical |
 | `xCloudNobin/tanstack-taskboard` | public | TanStack Start | canonical |
 | `xCloudNobin/deploy-test-dockerfile` | public | Dockerfile deployment | canonical |
@@ -50,10 +50,25 @@ Columns: **Status** is `canonical` (one of the 24 suite apps), `option` (databas
 | Repo | Visibility | Used for | Created | Status |
 |---|---|---|---|---|
 | `neobuilds/zdd-laravel-fixture` | private | xCloud #9271 zero-downtime deploys with a private deploy key | 2026-10-31 | feature |
-| `neobuilds/qa-db-laravel-rw` | public | Laravel database read/write QA | 2026-10-25 | feature |
+| `neobuilds/qa-db-laravel-rw` | public | Laravel database read/write QA; branch `fixture/invalid-composer-json` (2782d2def2, a broken composer.json) for xCloud deploy-failure QA (#10765) | 2026-10-25 | feature |
 | `neobuilds/qa-pg-laravel-rw` | public | Laravel + PostgreSQL read/write QA | 2026-10-25 | feature |
 | `neobuilds/qa-pg-node-rw` | public | Node + PostgreSQL read/write QA | 2026-10-25 | feature |
 | `neobuilds/qa-pg-php-rw` | public | PHP + PostgreSQL read/write QA | 2026-10-25 | feature |
+| `neobuilds/deploy-test-bun` | public | Bun app recipe QA (bunfig.toml marker, no lockfile), xCloud #8803 | 2026-11-02 | feature |
+| `neobuilds/deploy-test-bun-noentry` | public | Bun app with no entry file, xCloud #9496 verify | 2026-11-02 | feature |
+| `neobuilds/deploy-test-flask` | public | Flask app recipe QA, xCloud #8803 R3 | 2026-11-02 | feature |
+| `neobuilds/deploy-test-go` | public | Go app recipe QA, xCloud #8803 R3 | 2026-11-02 | feature |
+| `neobuilds/deploy-test-go-nomain` | public | Go app with no main package, xCloud #8803 R3 | 2026-11-02 | feature |
+| `neobuilds/deploy-test-java` | public | Java app recipe QA, xCloud #8803 R3 | 2026-11-02 | feature |
+| `neobuilds/deploy-test-spring-boot` | public | Spring Boot app recipe QA, xCloud #8803 R3 | 2026-11-02 | feature |
+| `BookStackApp/BookStack` | public | Third-party Laravel app that ships a dev docker-compose.yml, branch `release` pinned at `bf680915b6dbaf93eee5234ec72dc33bc5abafbf`: xCloud git.detect QA (Laravel + compose stays native, MySQL from DB_* without DB_CONNECTION, web_root public, committed public/dist skips npm); friction 01M7D2JASRWPF9KWHDF3JEF745 | 2026-11-14 | feature |
+| `xCloudNobin/BookStack` | public | Fork of BookStackApp/BookStack (made 2026-11-14 for Nobin's own MCP + zero-downtime trial); same use as the upstream row | 2026-11-14 | feature |
+| `xCloudNobin/FreshRSS` | public | Fork of FreshRSS/FreshRSS (made 2026-11-14 for Nobin's own trial) | 2026-11-14 | feature |
+| `xCloudNobin/umami` | public | Fork of umami-software/umami (made 2026-11-14 for Nobin's own trial) | 2026-11-14 | feature |
+| `xCloudNobin/demo` | public | Fork of symfony/demo (made 2026-11-14 for Nobin's own trial) | 2026-11-14 | feature |
+| `xCloudNobin/nestjs-prisma-starter` | public | Fork of notiz-dev/nestjs-prisma-starter (made 2026-11-14 for Nobin's own trial) | 2026-11-14 | feature |
+| `neobuilds/BookStack` | public | Fork of BookStackApp/BookStack with default branch `release` (bf680915b6), so the dashboard's first analysis reads release: xCloud #10764 QA screenshot | 2026-11-14 | feature |
+| `render-examples/bun-docker` | public | Third-party Bun app with its own Dockerfile (Render example), pinned at `aa1de85f6c00d1eb03721c5f5ffbc71031fae0ed`: xCloudDev/xCloud#10226 live QA (a Bun repo keeps its own Dockerfile) | 2026-11-12 | feature |
 
 ## MCP and QA batch fixtures
 

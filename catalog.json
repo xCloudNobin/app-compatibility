@@ -545,5 +545,50 @@
     "pinned_commit": "38e8026e6cf34b186c7e3b657b6168738674f99a",
     "implementation_status": "published",
     "verification": "Branch fixture at the branch root. Root composer.json php '~8.2.0 || ^8.4' (excludes 8.3); composer.lock's only package phpunit/php-timer 8.0.0 needs php >=8.3. Expected: detection and /git/auto pick PHP 8.4 (the lowest branch every constraint allows), composer install passes, / and /health return 200 on 8.4 (xCloudDev/xCloud#11687, #11711)."
+  },
+  {
+    "id": "freshrss",
+    "name": "FreshRSS (Custom PHP, web root p/)",
+    "group": "detect",
+    "source_repo": "xCloudNobin/FreshRSS",
+    "target_repo": "xCloudNobin/FreshRSS",
+    "action": "fixture",
+    "source_visibility": "public",
+    "status": "in-progress",
+    "deployment_verified": false,
+    "brief": "apps/freshrss.md",
+    "branch": "latest",
+    "implementation_status": "existing-source",
+    "verification": "Registration only; git.detect qualification for xCloud detect follow-up (#10781) pending."
+  },
+  {
+    "id": "umami",
+    "name": "Umami (Next.js, pnpm workspace)",
+    "group": "detect",
+    "source_repo": "xCloudNobin/umami",
+    "target_repo": "xCloudNobin/umami",
+    "action": "fixture",
+    "source_visibility": "public",
+    "status": "in-progress",
+    "deployment_verified": false,
+    "brief": "apps/umami.md",
+    "branch": "master",
+    "implementation_status": "existing-source",
+    "verification": "Registration only; git.detect qualification for xCloud detect follow-up (#10781) pending."
+  },
+  {
+    "id": "symfony-demo",
+    "name": "Symfony Demo (Custom PHP, Doctrine)",
+    "group": "detect",
+    "source_repo": "xCloudNobin/demo",
+    "target_repo": "xCloudNobin/demo",
+    "action": "fixture",
+    "source_visibility": "public",
+    "status": "in-progress",
+    "deployment_verified": false,
+    "brief": "apps/symfony-demo.md",
+    "branch": "main",
+    "implementation_status": "existing-source",
+    "verification": "Registration only; git.detect qualification for xCloud detect follow-up (#10781) pending."
   }
 ]
