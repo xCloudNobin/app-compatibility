@@ -496,5 +496,22 @@
     "brief": "apps/laravel-rust.md",
     "implementation_status": "local-only",
     "verification": "Lab server 2026-12-01: release build, migrations and CRUD verified behind xCloud nginx + PM2 using a Node-site workaround. Git detection misreads the repo as a static Vite site; no first-party Rust flow yet."
+  },
+  {
+    "id": "healthchecks",
+    "name": "Healthchecks (Django + managed PostgreSQL)",
+    "group": "database-option",
+    "source_repo": "xCloudNobin/healthchecks",
+    "target_repo": "xCloudNobin/healthchecks",
+    "action": "fixture",
+    "source_visibility": "public",
+    "status": "in-progress",
+    "deployment_verified": false,
+    "brief": "apps/healthchecks.md",
+    "branch": "master",
+    "dockerfile_baseline_ref": "29e93d12a461f6c9f7ab138af12552777cf61914",
+    "implementation_status": "existing-source",
+    "verification": "Registration only; managed PostgreSQL environment propagation qualification pending.",
+    "dockerfile_path": "docker/Dockerfile"
   }
 ]
