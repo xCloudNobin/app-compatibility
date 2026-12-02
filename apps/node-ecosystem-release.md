@@ -43,6 +43,8 @@ For cluster and fork: enable release mode, commit version.json as v2 and v3, dep
 
 Only bump `fixtures/node-ecosystem/version.json` for the visible revision; there is no build output to commit. These files deliberately model unsupported configurations for negative qualification and must be used only on disposable test sites. Deployment verification remains pending until the xCloud builder report records a tested head.
 
+Fix-round variants: `ECO_KIND=npm` runs `script: npm`, `args: start`, `cwd: apps/web` in fork mode. The root has its own different start command; `/settings.entry` must equal `apps/web`, and cwd must end in `/apps/web`. Optional stable absolute `ECO_CWD=<site-root>/apps/web` exercises rebasing. `ECO_KIND=hang` deliberately never returns while loading configuration, recording only config process IDs in `/tmp/eco-config-<uid>`; use it only for the bounded-refusal check on a disposable site, then restore the previous selector.
+
 Root-reload variant: use the root `ecosystem.config.js` entrypoint and the saved script in `fixtures/node-ecosystem/deploy.sh`. Its exact PM2 reload is line 17, under `# Reload services`. Keep the root `docker-compose.yml`; choose a native Node site, so this inert compose file must have no effect. Use `ECO_KIND=fork`. The ecosystem has the fixed customer name `ecosystem-fixture`; it does not read `PM2_PROCESS_NAME`. Enable, deploy, rollback and disable under at least five requests/second, then run TWO normal deploys and verify each saved reload finds exactly one `ecosystem-fixture` process in place, with no second app or orphan listener. The lead merges this fixture PR; qualification may use its branch before merge.
 
 ## Live xCloud qualification (2026-11-20)
