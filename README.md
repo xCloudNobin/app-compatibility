@@ -99,7 +99,7 @@ Apps xCloud cannot deploy through a first-party flow today. Each records what wa
 
 | Target | Current repository | Status | Brief |
 |---|---|---|---|
-| Laravel for Rust (Axum/Tokio binary + Inertia/React/Vite) | `xCloudNobin/deploy-test-laravel-rust` (not yet published) | Lab-verified via Node-site workaround 2026-12-01; Git detection misreads it as static Vite | [Brief](apps/laravel-rust.md) |
+| Laravel for Rust (Axum/Tokio binary + Inertia/React/Vite) | [`xCloudNobin/deploy-test-laravel-rust`](https://github.com/xCloudNobin/deploy-test-laravel-rust) | Lab-verified via Node-site workaround 2026-12-01; Git detection misreads it as static Vite | [Brief](apps/laravel-rust.md) |
 
 ## Evidence and security
 

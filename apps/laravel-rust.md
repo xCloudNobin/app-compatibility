@@ -1,7 +1,7 @@
 # Laravel for Rust
 
 - Action: **create**
-- Target source: `xCloudNobin/deploy-test-laravel-rust` (not yet published; needs the owner's go-ahead)
+- Target source: [`xCloudNobin/deploy-test-laravel-rust`](https://github.com/xCloudNobin/deploy-test-laravel-rust) (public, published 2026-12-02; `laravel/rust` skeleton at `af5a71e` plus the todo files, MySQL)
 - Status: **lab-verified as a workaround only** (2026-12-01); xCloud has no Rust deployment path yet, so live qualification through the intended flow is blocked
 
 ## Why it exists
@@ -31,7 +31,8 @@
 
 - [x] Scaffold, todo CRUD and migrations compile and run (`cargo build --release`, `migrate --force`).
 - [x] Production run on a lab xCloud server behind xCloud's nginx + PM2 (Node site workaround): health, create, validation (empty title rejected), toggle, delete, 404 fallback.
-- [ ] Publish `xCloudNobin/deploy-test-laravel-rust` (owner go-ahead) with README, `.env.example`, license and smoke script.
+- [x] Publish `xCloudNobin/deploy-test-laravel-rust` with README, `.env.example` (MySQL) and license (2026-12-02).
+- [ ] Add a smoke script to the target repo.
 - [ ] Live xCloud deployment through a first-party Rust or Laravel-for-Rust flow, once one exists.
 - [ ] Restart and redeploy persistence; queue worker and scheduler.
 
